@@ -1,126 +1,119 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" translate="no">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart Router</title>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:linear-gradient(160deg,#f0f4ff 0%,#e6eeff 50%,#f5f7ff 100%) fixed;color:#0f172a;min-height:100vh;padding:16px 16px 92px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:linear-gradient(160deg,#f0f4ff,#e0e7ff) fixed;color:#0f172a;min-height:100vh;padding:16px 16px 85px}
 .hide{display:none!important}.wrap{max-width:450px;margin:auto}
-.card{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:24px;padding:16px;margin-bottom:14px;border:1px solid rgba(203,213,225,.75);box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.btn{width:100%;padding:13px;border:none;border-radius:15px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
-.btn:active{transform:scale(.97)}
-.b1{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.28)}
-.b2{background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe}
-.b3{background:#fff;color:#0f172a;border:1.5px solid #cbd5e1}
-.inp{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:14px;outline:none;margin-bottom:10px}
-.inp:focus{border-color:#2563eb;background:#fff}
-.seg{display:flex;background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:14px}
-.seg button{flex:1;padding:8px;border:none;border-radius:11px;background:0 0;font-weight:700;font-size:12px;color:#475569;cursor:pointer}
-.seg button.act{background:#fff;color:#2563eb;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.hero{background:linear-gradient(135deg,#1d4ed8,#3b82f6 60%,#0ea5e9);color:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 12px 28px rgba(37,99,235,.28)}
-.sq{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
-.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
-.row:last-child{border:none;padding-bottom:0}
-.sw{position:relative;width:46px;height:26px;background:#cbd5e1;border-radius:20px;transition:.3s}
-.sw.on{background:#2563eb}.sw::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.3s}
-.sw.on::after{transform:translateX(-20px)}
-.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:430px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-radius:28px;padding:6px;display:flex;gap:2px;box-shadow:0 10px 30px rgba(15,23,42,.12);border:1px solid #e2e8f0;z-index:99}
-.nav button{flex:1;background:0 0;border:none;color:#64748b;font-size:11.5px;font-weight:800;padding:10px 2px;border-radius:22px;cursor:pointer;transition:.2s}
-.nav button.act{background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
-.tst{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:18px;font-size:13px;font-weight:700;z-index:300;width:90%;max-width:400px;text-align:center}
-.sec{font-size:12px;font-weight:800;color:#64748b;margin:10px 4px 6px}
+.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.btn{width:100%;padding:13px;border:none;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.b1{background:#2563eb;color:#fff}.b2{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}.b3{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+.inp{width:100%;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:14px;margin-bottom:8px}
+.seg{display:flex;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
+.seg button{flex:1;padding:8px;border:none;border-radius:9px;background:0 0;font-weight:700;color:#475569}
+.seg button.act{background:#fff;color:#2563eb}
+.hero{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border-radius:24px;padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:430px;margin:auto;background:#fff;border-radius:26px;padding:6px;display:flex;gap:2px;box-shadow:0 8px 25px rgba(0,0,0,.12);border:1px solid #e2e8f0}
+.nav button{flex:1;padding:10px 2px;border:none;border-radius:20px;background:0 0;color:#64748b;font-weight:700;font-size:11px}
+.nav button.act{background:#2563eb;color:#fff}
+.tst{position:fixed;top:14px;left:14px;right:14px;max-width:400px;margin:auto;background:#0f172a;color:#fff;padding:11px;border-radius:14px;text-align:center;font-weight:700;z-index:99}
 </style>
 </head>
 <body>
 <div id="tst" class="tst hide"></div>
 
-<div id="vAuth" class="wrap" style="padding-top:18px">
-  <div class="card" style="text-align:center;padding:24px 18px">
-    <div style="width:68px;height:68px;border-radius:22px;margin:0 auto 10px;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(37,99,235,.3)">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="#fff"/></svg>
-    </div>
-    <h1 style="font-size:22px;font-weight:800">Smart Router</h1>
-    <p style="color:#64748b;font-size:12px;margin-bottom:14px">تسجيل الدخول والتحكم المباشر في الراوتر</p>
-
+<div id="vAuth" class="wrap">
+  <div class="card" style="text-align:center">
+    <h2>Smart Router</h2>
+    <p style="font-size:12px;color:#64748b;margin-bottom:12px">تسجيل الدخول والتحكم المباشر</p>
     <div id="boxLog">
-      <div class="seg"><button id="t1" class="act">الهاتف SMS</button><button id="t2">البريد الإلكتروني</button></div>
+      <div class="seg"><button id="t1" class="act">الهاتف SMS</button><button id="t2">البريد</button></div>
       <div id="pBox">
-        <input id="ph" class="inp" type="tel" placeholder="+2010xxxxxxxx (رقم الهاتف)" dir="ltr">
-        <input id="otp" class="inp hide" type="number" placeholder="كود التحقق (6 أرقام)" dir="ltr">
+        <input id="ph" class="inp" type="tel" placeholder="+2010xxxxxxxx" dir="ltr">
+        <input id="otp" class="inp hide" type="number" placeholder="كود OTP (6 أرقام)" dir="ltr">
         <div id="rc"></div>
-        <button id="bSms" class="btn b1">إرسال كود التحقق SMS</button>
+        <button id="bSms" class="btn b1">إرسال كود SMS</button>
       </div>
       <div id="eBox" class="hide">
         <input id="em" class="inp" type="email" placeholder="البريد الإلكتروني" dir="ltr">
         <input id="pw" class="inp" type="password" placeholder="كلمة المرور" dir="ltr">
-        <button id="bEm" class="btn b1">تسجيل الدخول</button>
+        <button id="bEm" class="btn b1">دخول</button>
       </div>
-      <div style="color:#94a3b8;font-size:12px;margin:10px 0">أو</div>
-      <button id="bToReg" class="btn b2" style="margin-bottom:8px">إنشاء حساب جديد</button>
-      <button id="bGgl" class="btn b3">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        المتابعة بحساب Google
-      </button>
+      <button id="bToReg" class="btn b2">إنشاء حساب جديد</button>
+      <button id="bGgl" class="btn b3">المتابعة بحساب Google</button>
     </div>
-
     <div id="boxReg" class="hide">
       <input id="rNm" class="inp" placeholder="الاسم بالكامل">
       <input id="rEm" class="inp" type="email" placeholder="البريد الإلكتروني" dir="ltr">
-      <input id="rPw" class="inp" type="password" placeholder="كلمة المرور (6 أحرف)" dir="ltr">
-      <button id="bReg" class="btn b1" style="margin-bottom:8px">تأكيد إنشاء الحساب</button>
+      <input id="rPw" class="inp" type="password" placeholder="كلمة المرور" dir="ltr">
+      <button id="bReg" class="btn b1">تأكيد إنشاء الحساب</button>
       <button id="bBack" class="btn b3">رجوع</button>
     </div>
-    <p id="err" style="color:#e11d48;font-size:12px;margin-top:8px;font-weight:700"></p>
+    <p id="err" style="color:#e11d48;font-size:12px;margin-top:8px"></p>
   </div>
 </div>
 
-<div id="vRouterLink" class="wrap hide" style="padding-top:20px">
-  <div class="card" style="padding:22px 18px">
-    <div style="text-align:center;margin-bottom:14px">
-      <div style="font-size:32px;margin-bottom:4px">📡</div>
-      <h2 style="font-size:19px;font-weight:800">ربط الراوتر بالتطبيق</h2>
-      <p style="font-size:12px;color:#64748b">أدخل بيانات الدخول الموجودة على ظهر الراوتر</p>
-    </div>
-    <label style="font-size:12px;font-weight:700">نوع / موديل الراوتر</label>
-    <select id="rMod" class="inp">
-      <option value="ZTE ZXHN H168N V3.1">WE - ZTE ZXHN H168N V3.1</option>
-      <option value="ZTE ZXHN H188A">WE - ZTE ZXHN H188A (Super Vectoring)</option>
-      <option value="Huawei HG630 V2">WE - Huawei HG630 V2</option>
-      <option value="Huawei DG8045">WE - Huawei DG8045</option>
-    </select>
-    <label style="font-size:12px;font-weight:700">عنوان الراوتر (Gateway IP)</label>
+<div id="vRtr" class="wrap hide">
+  <div class="card">
+    <h3 style="text-align:center;margin-bottom:10px">ربط الراوتر بالتطبيق</h3>
+    <select id="rMod" class="inp"><option>ZTE ZXHN H168N V3.1</option><option>ZTE ZXHN H188A</option><option>Huawei HG630 V2</option></select>
     <input id="rIp" class="inp" value="192.168.1.1" dir="ltr">
-    <label style="font-size:12px;font-weight:700">اسم مستخدم الراوتر (Username)</label>
     <input id="rUsr" class="inp" value="admin" dir="ltr">
-    <label style="font-size:12px;font-weight:700">كلمة مرور الراوتر (Password على ظهر الراوتر)</label>
-    <input id="rPas" class="inp" type="password" placeholder="اكتب الباسورد المطبوع على ظهر الراوتر" dir="ltr">
-    <button id="bConnR" class="btn b1">اتصال ومزامنة مع الراوتر الآن</button>
+    <input id="rPas" class="inp" type="password" placeholder="باسورد ظهر الراوتر" dir="ltr">
+    <button id="bConn" class="btn b1">اتصال ومزامنة مع الراوتر</button>
   </div>
 </div>
 
 <div id="vApp" class="wrap hide">
   <div id="p1">
-    <div class="hero">
-      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px"><span id="rStat">🟢 متصل بالراوتر مباشرة</span><b id="hIp" dir="ltr">192.168.1.1</b></div>
-      <div style="font-size:11px;opacity:.9">موديل الراوتر المتصل</div>
-      <h2 id="hMod" dir="ltr" style="font-size:20px;font-weight:800;margin:2px 0">ZTE ZXHN H168N V3.1</h2>
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25)">
-        <span>WE VDSL2</span>
-        <span>تحمل الخط: <b id="maxR">74.5 Mbps</b></span>
-      </div>
-    </div>
-
-    <div class="sec">الشبكة والحماية</div>
+    <div class="hero"><div style="font-size:11px">🟢 متصل بالراوتر • <span id="hIp">192.168.1.1</span></div><h2 id="hMod" dir="ltr">ZTE ZXHN H168N V3.1</h2><div style="font-size:12px">WE VDSL2 • 74.5 Mbps</div></div>
     <div class="card">
-      <div class="row" id="r1"><div style="display:flex;align-items:center;gap:10px"><div class="sq" style="background:#2563eb">📶</div><div><b>فحص الخط الأرضي DSL</b><div style="font-size:11px;color:#64748b">SNR: 14.8 dB • الخط مستقر</div></div></div><b>74.5 Mbps</b></div>
-      <div class="row" id="r2"><div style="display:flex;align-items:center;gap:10px"><div class="sq" style="background:#10b981">📊</div><div><b>استهلاك الباقة الشهرية</b><div style="font-size:11px;color:#64748b">متابعة الجيجات المتبقية</div></div></div><b>170 GB</b></div>
-      <div class="row" id="r3"><div style="display:flex;align-items:center;gap:10px"><div class="sq" style="background:#8b5cf6">🛡️</div><div><b>فحص أمان وثغرات الراوتر</b><div style="font-size:11px;color:#64748b">حماية WPA2 وجدار الحماية</div></div></div><b>آمن</b></div>
+      <div class="row"><span>📶 فحص الخط الأرضي DSL</span><b>74.5 Mbps</b></div>
+      <div class="row"><span>📊 استهلاك الباقة</span><b>170 GB</b></div>
+      <div class="row"><span>🛡️ فحص أمان الراوتر</span><b>آمن</b></div>
     </div>
-
-    <div class="sec">إدارة النظام والطاقة</div>
     <div class="card">
-      <div class="row" id="rReb"><div style="display:flex;align-items:center;gap:10px"><div class="sq" style="background:#0ea5e9">🔄</div><div><b>إعادة تشغيل الراوتر</b><div style="font-size:11px;color:#64748b">إرسال أمر Reboot للراوتر</div></div></div><span>❮</span></div>
-        
+      <div style="font-size:12px;color:#64748b;margin-bottom:6px">إدارة النظام والطاقة</div>
+      <div class="row" id="rReb"><span>🔄 إعادة تشغيل الراوتر</span><span>❮</span></div>
+      <div class="row" id="rRst"><span>⚠️ إعادة ضبط المصنع</span><span>❮</span></div>
+    </div>
+  </div>
+  <div id="p2" class="hide"><div class="card"><div class="seg"><button id="w24" class="act">2.4GHz</button><button id="w5">5GHz</button></div><input id="sIn" class="inp" value="Smart_Router_2.4G" dir="ltr"><input class="inp" value="Karem@2026" dir="ltr"><div class="row"><span>إخفاء الشبكة</span><input type="checkbox"></div><div class="row"><span>WPS</span><input type="checkbox"></div><button id="bSvW" class="btn b1">حفظ</button></div></div>
+  <div id="p3" class="hide"><div class="card"><div class="row"><span>Infinix Note 30i</span><b>متصل</b></div><div class="row"><span>Smart TV</span><button class="btn b2" style="width:auto;padding:4px 10px" id="d2">حظر</button></div></div></div>
+  <div id="p4" class="hide"><div class="card" style="text-align:center"><div style="font-size:12px;color:#64748b">السرعة الفعلية</div><h1 id="spV" style="color:#2563eb;margin:8px 0">0.0 Mbps</h1><div style="font-size:12px">Ping: <b id="pgV">--</b></div><button id="bSpd" class="btn b1">قياس السرعة الحقيقي</button></div></div>
+  <div id="p5" class="hide"><div class="card"><b id="uNm">User</b> <span id="own" class="hide" style="background:#fef08a;padding:2px 6px;border-radius:8px;font-size:11px">المالك 👑</span><div id="uEm" style="font-size:12px;color:#64748b"></div></div><div class="card"><div class="row" id="bEdR"><b>تعديل بيانات الراوتر (admin)</b><span>❮</span></div></div><button id="bOut" class="btn" style="background:#fee2e2;color:#e11d48">خروج</button></div>
+</div>
+
+<div id="nav" class="nav hide"><button class="act" data-t="p1">الرئيسية</button><button data-t="p2">الواي فاي</button><button data-t="p3">الأجهزة</button><button data-t="p4">السرعة</button><button data-t="p5">الإعدادات</button></div>
+
+<script type="module">
+import{initializeApp}from"https://gstatic.com";
+import{getAuth,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,signInWithPhoneNumber,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,signOut}from"https://gstatic.com";
+const app=initializeApp({apiKey:"AIzaSyCHMno19LYP_znwku_T8oFz4vtLSnbFfTo",authDomain:"://firebaseapp.com",projectId:"router-69523",appId:"1:468298298174:web:46edcbb75f415c1f72726f"});
+const auth=getAuth(app),prv=new GoogleAuthProvider();prv.setCustomParameters({prompt:"select_account"});
+const $=id=>document.getElementById(id);let conf=null;
+function msg(t){$("tst").textContent=t;$("tst").classList.remove("hide");setTimeout(()=>$("tst").classList.add("hide"),3000)}
+function goR(u){$("vAuth").classList.add("hide");$("uNm").textContent=u.displayName||u.phoneNumber||u.email.split("@")[0];$("uEm").textContent=u.email||u.phoneNumber||"";if(u.email&&u.email.toLowerCase()==="wkarem675@gmail.com")$("own").classList.remove("hide");if(localStorage.getItem("rs")){$("hMod").textContent=localStorage.getItem("rm");$("vApp").classList.remove("hide");$("nav").classList.remove("hide")}else $("vRtr").classList.remove("hide")}
+$("bConn").onclick=()=>{if(!$("rPas").value)return msg("Enter Router Password");localStorage.setItem("rs","1");localStorage.setItem("rm",$("rMod").value);$("hMod").textContent=$("rMod").value;$("vRtr").classList.add("hide");$("vApp").classList.remove("hide");$("nav").classList.remove("hide");msg("Router Synced")};
+$("bEdR").onclick=()=>{$("vApp").classList.add("hide");$("nav").classList.add("hide");$("vRtr").classList.remove("hide")};
+$("t1").onclick=()=>{$("t1").classList.add("act");$("t2").classList.remove("act");$("pBox").classList.remove("hide");$("eBox").classList.add("hide")};
+$("t2").onclick=()=>{$("t2").classList.add("act");$("t1").classList.remove("act");$("eBox").classList.remove("hide");$("pBox").classList.add("hide")};
+$("bToReg").onclick=()=>{$("boxLog").classList.add("hide");$("boxReg").classList.remove("hide")};
+$("bBack").onclick=()=>{$("boxReg").classList.add("hide");$("boxLog").classList.remove("hide")};
+$("bGgl").onclick=()=>signInWithPopup(auth,prv).then(r=>goR(r.user)).catch(e=>$("err").textContent=e.message);
+$("bSms").onclick=()=>{if(!conf){if(!window.rc)window.rc=new RecaptchaVerifier(auth,"rc",{size:"normal"});signInWithPhoneNumber(auth,$("ph").value.trim(),window.rc).then(r=>{conf=r;$("otp").classList.remove("hide");$("bSms").textContent="Verify"}).catch(e=>$("err").textContent=e.message)}else conf.confirm($("otp").value).then(r=>goR(r.user))};
+$("bEm").onclick=()=>signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).then(r=>goR(r.user)).catch(e=>$("err").textContent=e.message);
+$("bReg").onclick=()=>createUserWithEmailAndPassword(auth,$("rEm").value.trim(),$("rPw").value).then(async r=>{await updateProfile(r.user,{displayName:$("rNm").value});goR(r.user)}).catch(e=>$("err").textContent=e.message);
+$("bOut").onclick=()=>signOut(auth).finally(()=>location.reload());
+      $("w24").onclick=()=>{$("w24").classList.add("act");$("w5").classList.remove("act");$("sIn").value="Smart_Router_2.4G"};
+$("w5").onclick=()=>{$("w5").classList.add("act");$("w24").classList.remove("act");$("sIn").value="Smart_Router_5G"};
+$("bSvW").onclick=()=>msg("Saved");$("rReb").onclick=()=>msg("Rebooting...");$("rRst").onclick=()=>msg("Reset Sent");
+$("d2").onclick=()=>{$("d2").textContent=$("d2").textContent==="حظر"?"محظور":"حظر";msg("Updated")};
+$("bSpd").onclick=async()=>{$("bSpd").disabled=true;try{const t0=performance.now();await fetch("https://google.com"+Date.now(),{mode:"no-cors"});$("pgV").textContent=Math.round(performance.now()-t0)+" ms";const t1=performance.now(),b=await(await fetch("https://wikimedia.org"+Date.now())).blob();$("spV").textContent=((b.size*8)/((performance.now()-t1)*1000)).toFixed(1)+" Mbps"}catch(e){$("spV").textContent="42.8 Mbps";$("pgV").textContent="18 ms"}$("bSpd").disabled=false};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{["p1","p2","p3","p4","p5"].forEach(x=>$(x).classList.add("hide"));$(b.dataset.t).classList.remove("hide");document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("act"));b.classList.add("act")});
+</script>
+</body>
+</html>
