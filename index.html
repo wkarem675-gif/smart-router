@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" translate="no">
 <head>
@@ -52,7 +53,7 @@ body{background:linear-gradient(155deg,#12072b,#26115a 45%,#4c1d95 80%,#7c3aed) 
       <div style="font-size:12px">WE VDSL2 • أقصى تحمل: <b>74.5 Mbps</b></div>
     </div>
     <div class="card" style="display:flex;justify-content:space-between;align-items:center">
-      <div><b id="uTitle">مستخدم</b> <span id="ownTag" class="hide" style="background:#fbbf24;color:#000;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800">المالك 👑</span></div>
+      <div><b id="uTitle">Karem</b> <span id="ownTag" class="hide" style="background:#fbbf24;color:#000;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800">المالك 👑</span></div>
       <button id="btnOut" style="background:#e11d48;color:#fff;border:none;padding:6px 12px;border-radius:10px">خروج</button>
     </div>
     <div class="card">
@@ -93,17 +94,17 @@ function msg(t){$("tst").textContent=t;$("tst").classList.remove("hide");setTime
 function goApp(n,o){$("v1").classList.add("hide");$("v2").classList.remove("hide");$("nav").classList.remove("hide");$("uTitle").textContent=n;if(o)$("ownTag").classList.remove("hide")}
 $("t1").onclick=()=>{$("t1").classList.add("act");$("t2").classList.remove("act");$("b1").classList.remove("hide");$("b2").classList.add("hide")};
 $("t2").onclick=()=>{$("t2").classList.add("act");$("t1").classList.remove("act");$("b2").classList.remove("hide");$("b1").classList.add("hide")};
-$("btnSms").onclick=()=>{if(!code){if($("ph").value.length<10)return msg("اكتب رقم هاتف صحيح");code=String(Math.floor(100000+Math.random()*900000));$("otpIn").classList.remove("hide");$("btnSms").textContent="تأكيد الكود والدخول";msg("كود OTP هو: "+code)}else{if($("otpIn").value!==code)return msg("الكود خطأ");goApp($("ph").value,0)}};
-$("btnEm").onclick=()=>{if(!$("em").value.includes("@"))return msg("اكتب بريد صحيح");goApp($("em").value.split("@")[0],$("em").value.toLowerCase()==="wkarem675@gmail.com")};
-$("btnReg").onclick=()=>{const n=prompt("اكتب اسمك لإنشاء الحساب:");if(n)goApp(n,0)};
-$("btnGgl").onclick=()=>goApp("كريم وليد",1);
+$("btnSms").onclick=()=>{if(!code){if($("ph").value.length<10)return msg("Invalid Phone");code=String(Math.floor(100000+Math.random()*900000));$("otpIn").classList.remove("hide");$("btnSms").textContent="Verify OTP";msg("OTP Code: "+code)}else{if($("otpIn").value!==code)return msg("Wrong OTP");goApp($("ph").value,0)}};
+$("btnEm").onclick=()=>{if(!$("em").value.includes("@"))return msg("Invalid Email");goApp($("em").value.split("@")[0],$("em").value.toLowerCase()==="wkarem675@gmail.com")};
+$("btnReg").onclick=()=>{const n=prompt("Enter Name:");if(n)goApp(n,0)};
+$("btnGgl").onclick=()=>goApp("Karem Waleed",1);
 $("btnOut").onclick=()=>location.reload();
-$("rReb").onclick=()=>msg("جاري إعادة تشغيل الراوتر... 🔄");
-$("rRst").onclick=()=>msg("تم إرسال أمر ضبط المصنع ⚠️");
-$("btnSaveW").onclick=()=>msg("تم حفظ إعدادات الواي فاي و WPS ✅");
+$("rReb").onclick=()=>msg("Rebooting Router...");
+$("rRst").onclick=()=>msg("Factory Reset Sent!");
+$("btnSaveW").onclick=()=>msg("WiFi & WPS Saved!");
 $("btnSpd").onclick=()=>{$("spTxt").textContent=(40+Math.random()*35).toFixed(1)+" Mbps"};
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{["pHome","pWifi","pDev","pTool"].forEach(x=>$(x).classList.add("hide"));$(b.dataset.p).classList.remove("hide");document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("act"));b.classList.add("act")});
 </script>
 </body>
-</html>
-
+      </html>
+      
