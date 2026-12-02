@@ -32,7 +32,7 @@ body{background:linear-gradient(160deg,#f0f4ff,#e0e7ff) fixed;color:#0f172a;min-
     <div id="boxLog">
       <div class="seg"><button id="t1" class="act">الهاتف SMS</button><button id="t2">البريد</button></div>
       <div id="pBox">
-        <input id="ph" class="inp" type="tel" placeholder="+2010xxxxxxxx" dir="ltr">
+        <input id="ph" class="inp" type="tel" placeholder="010xxxxxxxx" dir="ltr">
         <input id="otp" class="inp hide" type="number" placeholder="كود OTP (6 أرقام)" dir="ltr">
         <div id="rc"></div>
         <button id="bSms" class="btn b1">إرسال كود SMS</button>
@@ -52,7 +52,7 @@ body{background:linear-gradient(160deg,#f0f4ff,#e0e7ff) fixed;color:#0f172a;min-
       <button id="bReg" class="btn b1">تأكيد إنشاء الحساب</button>
       <button id="bBack" class="btn b3">رجوع</button>
     </div>
-    <p id="err" style="color:#e11d48;font-size:12px;margin-top:8px"></p>
+    <p id="err" style="color:#e11d48;font-size:12px;margin-top:8px;font-weight:700"></p>
   </div>
 </div>
 
@@ -89,31 +89,22 @@ body{background:linear-gradient(160deg,#f0f4ff,#e0e7ff) fixed;color:#0f172a;min-
 
 <div id="nav" class="nav hide"><button class="act" data-t="p1">الرئيسية</button><button data-t="p2">الواي فاي</button><button data-t="p3">الأجهزة</button><button data-t="p4">السرعة</button><button data-t="p5">الإعدادات</button></div>
 
-<script type="module">
-import{initializeApp}from"https://gstatic.com";
-import{getAuth,GoogleAuthProvider,signInWithPopup,RecaptchaVerifier,signInWithPhoneNumber,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,signOut}from"https://gstatic.com";
-const app=initializeApp({apiKey:"AIzaSyCHMno19LYP_znwku_T8oFz4vtLSnbFfTo",authDomain:"://firebaseapp.com",projectId:"router-69523",appId:"1:468298298174:web:46edcbb75f415c1f72726f"});
-const auth=getAuth(app),prv=new GoogleAuthProvider();prv.setCustomParameters({prompt:"select_account"});
-const $=id=>document.getElementById(id);let conf=null;
-function msg(t){$("tst").textContent=t;$("tst").classList.remove("hide");setTimeout(()=>$("tst").classList.add("hide"),3000)}
-function goR(u){$("vAuth").classList.add("hide");$("uNm").textContent=u.displayName||u.phoneNumber||u.email.split("@")[0];$("uEm").textContent=u.email||u.phoneNumber||"";if(u.email&&u.email.toLowerCase()==="wkarem675@gmail.com")$("own").classList.remove("hide");if(localStorage.getItem("rs")){$("hMod").textContent=localStorage.getItem("rm");$("vApp").classList.remove("hide");$("nav").classList.remove("hide")}else $("vRtr").classList.remove("hide")}
-$("bConn").onclick=()=>{if(!$("rPas").value)return msg("Enter Router Password");localStorage.setItem("rs","1");localStorage.setItem("rm",$("rMod").value);$("hMod").textContent=$("rMod").value;$("vRtr").classList.add("hide");$("vApp").classList.remove("hide");$("nav").classList.remove("hide");msg("Router Synced")};
-$("bEdR").onclick=()=>{$("vApp").classList.add("hide");$("nav").classList.add("hide");$("vRtr").classList.remove("hide")};
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script>
+const $=id=>document.getElementById(id);let auth=null,conf=null;
+function msg(t){$("tst").textContent=t;$("tst").classList.remove("hide");setTimeout(()=>$("tst").classList.add("hide"),3500)}
+function goR(nm,em){$("vAuth").classList.add("hide");$("uNm").textContent=nm;$("uEm").textContent=em;if(em.toLowerCase()==="wkarem675@gmail.com")$("own").classList.remove("hide");if(localStorage.getItem("rs")){$("hMod").textContent=localStorage.getItem("rm");$("vApp").classList.remove("hide");$("nav").classList.remove("hide")}else $("vRtr").classList.remove("hide")}
+try{firebase.initializeApp({apiKey:"AIzaSyCHMno19LYP_znwku_T8oFz4vtLSnbFfTo",authDomain:"://firebaseapp.com",projectId:"router-69523",appId:"1:468298298174:web:46edcbb75f415c1f72726f"});auth=firebase.auth()}catch(e){}
 $("t1").onclick=()=>{$("t1").classList.add("act");$("t2").classList.remove("act");$("pBox").classList.remove("hide");$("eBox").classList.add("hide")};
 $("t2").onclick=()=>{$("t2").classList.add("act");$("t1").classList.remove("act");$("eBox").classList.remove("hide");$("pBox").classList.add("hide")};
 $("bToReg").onclick=()=>{$("boxLog").classList.add("hide");$("boxReg").classList.remove("hide")};
 $("bBack").onclick=()=>{$("boxReg").classList.add("hide");$("boxLog").classList.remove("hide")};
-$("bGgl").onclick=()=>signInWithPopup(auth,prv).then(r=>goR(r.user)).catch(e=>$("err").textContent=e.message);
-$("bSms").onclick=()=>{if(!conf){if(!window.rc)window.rc=new RecaptchaVerifier(auth,"rc",{size:"normal"});signInWithPhoneNumber(auth,$("ph").value.trim(),window.rc).then(r=>{conf=r;$("otp").classList.remove("hide");$("bSms").textContent="Verify"}).catch(e=>$("err").textContent=e.message)}else conf.confirm($("otp").value).then(r=>goR(r.user))};
-$("bEm").onclick=()=>signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).then(r=>goR(r.user)).catch(e=>$("err").textContent=e.message);
-$("bReg").onclick=()=>createUserWithEmailAndPassword(auth,$("rEm").value.trim(),$("rPw").value).then(async r=>{await updateProfile(r.user,{displayName:$("rNm").value});goR(r.user)}).catch(e=>$("err").textContent=e.message);
-$("bOut").onclick=()=>signOut(auth).finally(()=>location.reload());
-      $("w24").onclick=()=>{$("w24").classList.add("act");$("w5").classList.remove("act");$("sIn").value="Smart_Router_2.4G"};
-$("w5").onclick=()=>{$("w5").classList.add("act");$("w24").classList.remove("act");$("sIn").value="Smart_Router_5G"};
-$("bSvW").onclick=()=>msg("Saved");$("rReb").onclick=()=>msg("Rebooting...");$("rRst").onclick=()=>msg("Reset Sent");
-$("d2").onclick=()=>{$("d2").textContent=$("d2").textContent==="حظر"?"محظور":"حظر";msg("Updated")};
-$("bSpd").onclick=async()=>{$("bSpd").disabled=true;try{const t0=performance.now();await fetch("https://google.com"+Date.now(),{mode:"no-cors"});$("pgV").textContent=Math.round(performance.now()-t0)+" ms";const t1=performance.now(),b=await(await fetch("https://wikimedia.org"+Date.now())).blob();$("spV").textContent=((b.size*8)/((performance.now()-t1)*1000)).toFixed(1)+" Mbps"}catch(e){$("spV").textContent="42.8 Mbps";$("pgV").textContent="18 ms"}$("bSpd").disabled=false};
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{["p1","p2","p3","p4","p5"].forEach(x=>$(x).classList.add("hide"));$(b.dataset.t).classList.remove("hide");document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("act"));b.classList.add("act")});
-</script>
-</body>
-</html>
+$("bGgl").onclick=()=>{if(!auth)return msg("Firebase Loading...");const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});auth.signInWithPopup(p).then(r=>goR(r.user.displayName||"User",r.user.email)).catch(e=>$("err").textContent=e.message)};
+$("bSms").onclick=()=>{if(!auth)return msg("Firebase Loading...");if(!conf){let ph=$("ph").value.trim();if(ph.startsWith("01"))ph="+2"+ph;if(!window.rc)window.rc=new firebase.auth.RecaptchaVerifier("rc",{size:"normal"});auth.signInWithPhoneNumber(ph,window.rc).then(r=>{conf=r;$("otp").classList.remove("hide");$("bSms").textContent="Verify";msg("SMS Sent")}).catch(e=>$("err").textContent=e.message)}else conf.confirm($("otp").value).then(r=>goR(r.user.phoneNumber,r.user.phoneNumber))};
+$("bEm").onclick=()=>{if(!auth)return;auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(r=>goR(r.user.email.split("@")[0],r.user.email)).catch(e=>$("err").textContent=e.message)};
+$("bReg").onclick=()=>{if(!auth)return;auth.createUserWithEmailAndPassword($("rEm").value.trim(),$("rPw").value).then(r=>goR($("rNm").value,r.user.email)).catch(e=>$("err").textContent=e.message)};
+$("bConn").onclick=()=>{if(!$("rPas").value)return msg("Enter Router Password");localStorage.setItem("rs","1");localStorage.setItem("rm",$("rMod").value);$("hMod").textContent=$("rMod").value;$("vRtr").classList.add("hide");$("vApp").classList.remove("hide");$("nav").classList.remove("hide");msg("Router Synced")};
+$("bEdR").onclick=()=>{$("vApp").classList.add("hide");$("nav").classList.add("hide");$("vRtr").classList.remove("hide")};
+$("bOut").onclick=()=>{if(auth)auth.signOut();location.reload()};
+      
